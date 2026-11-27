@@ -71,6 +71,7 @@ body{font-family:var(--font-sans);background:var(--off-white);color:var(--gray-7
 .hero-panels{position:absolute;inset:0;overflow:hidden;z-index:0}
 .hero-panels img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08) translateX(1.2%);transition:opacity 1.8s cubic-bezier(.22,1,.36,1),transform 5s cubic-bezier(.22,1,.36,1);will-change:opacity,transform}
 .hero-panels img.active{opacity:.6;transform:scale(1.02) translateX(-1.2%)}
+.hero-panels img:nth-child(9){object-position:center 82%}
 .hero::before{content:'';position:absolute;inset:0;z-index:1;background-image:linear-gradient(rgba(12,28,47,.68),rgba(12,28,47,.78)),linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:auto,42px 42px,42px 42px;pointer-events:none}
 .hero-inner{max-width:1200px;margin:0 auto;width:100%;position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:2rem}
 .hero-content{flex:1 1 620px;max-width:620px}
@@ -125,6 +126,22 @@ section{padding:5rem 2rem}
 .about-card ul{list-style:none;margin-top:.75rem}
 .about-card ul li{font-size:.85rem;color:var(--gray-600);padding:.35rem 0;padding-left:1.2rem;position:relative}
 .about-card ul li::before{content:'';position:absolute;left:0;top:.7rem;width:5px;height:5px;background:var(--gold);border-radius:50%}
+
+.cert-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+.skill-group{background:var(--white);border:1px solid var(--gray-200);border-radius:var(--radius);padding:1.5rem;transition:var(--transition)}
+.skill-group:hover{box-shadow:var(--shadow-md);border-color:rgba(200,168,78,.3);transform:translateY(-2px)}
+.skill-group h3{font-size:1rem;font-weight:700;color:var(--navy);margin-bottom:1rem}
+.skill-group h3 .icon{margin-right:.35rem}
+[data-theme="dark"] .skill-group h3{color:var(--gray-800)}
+.skill-tags{display:flex;flex-wrap:wrap;gap:.45rem}
+.skill-tag{background:var(--gray-100);color:var(--gray-600);padding:.35rem .65rem;border-radius:5px;font-size:.72rem;font-weight:600;border:1px solid var(--gray-200)}
+#training .cert-grid{grid-template-columns:1fr}
+.cert-card{background:var(--white);border:1px solid var(--gray-200);border-radius:var(--radius);padding:1.5rem;transition:var(--transition);position:relative}
+.cert-card:hover{box-shadow:var(--shadow-md);border-color:rgba(200,168,78,.3);transform:translateY(-2px)}
+.cert-badge{display:inline-block;background:var(--teal-light);color:var(--navy-light);padding:.25rem .65rem;border-radius:4px;font-size:.68rem;font-weight:700;letter-spacing:.04em;margin-bottom:.75rem}
+.cert-card h3{font-size:1.05rem;font-weight:700;color:var(--navy);line-height:1.45;margin-bottom:.35rem}
+[data-theme="dark"] .cert-card h3{color:var(--gray-800)}
 
 .cert-card .cert-institution{font-size:.88rem;color:var(--gray-500);margin-bottom:.75rem}
 .cert-card .cert-details{display:flex;flex-direction:column;gap:.35rem}
@@ -306,13 +323,15 @@ footer .footer-line{width:40px;height:2px;background:var(--gold);margin:0 auto 1
     </a>
     <ul class="nav-links" role="menubar">
       <li role="none"><a href="#about" role="menuitem">Profil</a></li>
-      <li role="none"><a href="#skills" role="menuitem">Keahlian</a></li>
       <li role="none"><a href="#education" role="menuitem">Pendidikan</a></li>
       <li role="none"><a href="#experience" role="menuitem">Pengalaman</a></li>
-      <li role="none"><a href="#academic" role="menuitem">Akademik</a></li>
       <li role="none"><a href="#organization" role="menuitem">Organisasi</a></li>
-      <li role="none"><a href="#committee" role="menuitem">Panitia</a></li>
+      <li role="none"><a href="#training" role="menuitem">Pelatihan</a></li>
       <li role="none"><a href="#seminars" role="menuitem">Webinar</a></li>
+      <li role="none"><a href="#committee" role="menuitem">Panitia</a></li>
+      <li role="none"><a href="#skills" role="menuitem">Keahlian</a></li>
+      <li role="none"><a href="#academic" role="menuitem">Akademik</a></li>
+      <li role="none"><a href="#achievements" role="menuitem">Ringkasan</a></li>
       <li role="none"><a href="#career-target" role="menuitem">Fokus</a></li>
       <li role="none"><a href="#contact" role="menuitem">Kontak</a></li>
       <li role="none"><button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" role="menuitem">☀️</button></li>
@@ -323,13 +342,15 @@ footer .footer-line{width:40px;height:2px;background:var(--gold);margin:0 auto 1
   </div>
   <div class="mobile-menu" id="mobileMenu" role="menu">
     <a href="#about" role="menuitem">Profil</a>
-    <a href="#skills" role="menuitem">Keahlian</a>
     <a href="#education" role="menuitem">Pendidikan</a>
     <a href="#experience" role="menuitem">Pengalaman</a>
-    <a href="#academic" role="menuitem">Akademik</a>
     <a href="#organization" role="menuitem">Organisasi</a>
-    <a href="#committee" role="menuitem">Kepanitiaan</a>
+    <a href="#training" role="menuitem">Pelatihan &amp; Sertifikasi</a>
     <a href="#seminars" role="menuitem">Webinar &amp; Seminar</a>
+    <a href="#committee" role="menuitem">Kepanitiaan</a>
+    <a href="#skills" role="menuitem">Keahlian</a>
+    <a href="#academic" role="menuitem">Akademik</a>
+    <a href="#achievements" role="menuitem">Ringkasan Pengalaman</a>
     <a href="#career-target" role="menuitem">Fokus</a>
     <a href="#contact" role="menuitem">Kontak</a>
   </div>
@@ -344,12 +365,12 @@ footer .footer-line{width:40px;height:2px;background:var(--gold);margin:0 auto 1
     <img src="BAGIAN%204.jpeg" alt="">
     <img src="BAGIAN%205.jpeg" alt="">
     <img src="BAGIAN%206.jpeg" alt="">
-    <img src="BAGIAN%207.jpeg" alt="">
+    <img src="BAGIAN%2017.jpeg" alt="">
     <img src="BAGIAN%208.jpeg" alt="">
     <img src="BAGIAN%209.jpeg" alt="">
     <img src="BAGIAN%2010.jpeg" alt="">
     <img src="BAGIAN%2011.jpeg" alt="">
-    <img src="BAGIAN%2012.jpeg" alt="">
+    <img src="BAGIAN%2018.jpeg" alt="">
     <img src="BAGIAN%2013.png" alt="">
     <img src="BAGIAN%2014.jpeg" alt="">
     <img src="BAGIAN%2015.jpeg" alt="">
@@ -360,9 +381,9 @@ footer .footer-line{width:40px;height:2px;background:var(--gold);margin:0 auto 1
       <div class="hero-badge reveal">Universitas Jenderal Achmad Yani Yogyakarta</div>
       <h1 class="reveal reveal-delay-1">Rizki Nur <span class="accent">Laela,&nbsp;S.Ak</span></h1>
       <p class="subtitle reveal reveal-delay-2">Sarjana Akuntansi (S.Ak) - Universitas Jenderal Achmad Yani Yogyakarta</p>
-      <p class="hero-desc reveal reveal-delay-3">Lulusan S1 Akuntansi dengan predikat Cumlaude dan IPK 3,74 dari Universitas Jenderal Achmad Yani Yogyakarta yang memiliki ketertarikan pada bidang keuangan, perpajakan, administrasi, dan pengolahan data. Memiliki pengalaman kerja dan magang serta mampu bekerja secara individu maupun dalam tim.</p>
+      <p class="hero-desc reveal reveal-delay-3">Lulusan S1 Akuntansi dengan predikat Cumlaude dan IPK 3,74 dari Universitas Jenderal Achmad Yani Yogyakarta. Memiliki pemahaman dalam siklus akuntansi, pengolahan bukti transaksi, penyusunan dan analisis laporan keuangan, serta perhitungan dan pelaporan perpajakan, termasuk PPh dan PPN. Terampil menggunakan Microsoft Excel untuk otomatisasi pencatatan akuntansi, rekonsiliasi, dan pengolahan data menggunakan VLOOKUP, HLOOKUP, INDEX MATCH, serta Pivot Table.</p>
       <div class="hero-actions reveal reveal-delay-4">
-        <a href="Rizki%20Nur%20Laela%2C%20S.Ak%20-%20CV.pdf" class="btn btn-primary" download="Rizki Nur Laela, S.Ak - CV.pdf">Unduh CV</a>
+        <a href="Rizki%20Nur%20Laela%20-%20Curriculum%20Vitae.pdf" class="btn btn-primary" download="Rizki Nur Laela - Curriculum Vitae.pdf">Unduh CV</a>
         <a href="javascript:window.print()" class="btn btn-outline">Cetak portofolio</a>
       </div>
       <div class="hero-stats reveal reveal-delay-4">
@@ -412,7 +433,8 @@ footer .footer-line{width:40px;height:2px;background:var(--gold);margin:0 auto 1
         <p>Lulusan Program Studi Akuntansi Universitas Jenderal Achmad Yani Yogyakarta.</p>
         <ul>
           <li>Periode studi: 2022–2026</li>
-          <li>IPK: 3,74 dari 4,00</li>
+          <li>Predikat Cumlaude · IPK 3,74/4,00</li>
+          <li>Akuntansi keuangan, biaya, perpajakan, dan audit</li>
           <li>Yogyakarta, Indonesia</li>
         </ul>
       </div>
@@ -420,67 +442,22 @@ footer .footer-line{width:40px;height:2px;background:var(--gold);margin:0 auto 1
         <div class="about-icon">💡</div>
         <h3>Minat Utama</h3>
         <ul>
-          <li>Akuntansi</li>
-          <li>Perpajakan</li>
-          <li>Keuangan</li>
-          <li>Administrasi</li>
+          <li>Akuntansi dan pelaporan keuangan</li>
+          <li>Perpajakan dan kepatuhan pajak</li>
+          <li>Audit dan rekonsiliasi</li>
+          <li>Pengolahan data dengan Microsoft Excel</li>
+          <li>Administrasi dan analisis keuangan</li>
         </ul>
       </div>
       <div class="about-card reveal reveal-delay-3">
         <div class="about-icon">🎯</div>
         <h3>Fokus Karier</h3>
         <ul>
-          <li>Akuntan profesional</li>
-          <li>Konsultan pajak</li>
-          <li>Keuangan</li>
+          <li>Staff Akuntansi / Accounting Staff</li>
+          <li>Staff Pajak / Tax Staff</li>
+          <li>Administrasi dan Analisis Keuangan</li>
+          <li>Finance &amp; Data Reporting</li>
         </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Skills -->
-<section id="skills" style="background:var(--gray-50)">
-  <div class="section-inner">
-    <div class="section-header reveal">
-      <div class="section-label">Keahlian</div>
-      <h2 class="section-title">Skills &amp; Kompetensi</h2>
-      <p class="section-subtitle">Keahlian yang dikembangkan melalui pendidikan, pengalaman kerja, dan pengalaman magang.</p>
-    </div>
-    <div class="skills-grid">
-      <div class="skill-group reveal reveal-delay-1">
-        <h3><span class="icon">📊</span> Technical Accounting Skills</h3>
-        <div class="skill-tags">
-          <span class="skill-tag">Akuntansi Keuangan</span>
-          <span class="skill-tag">Akuntansi Biaya</span>
-          <span class="skill-tag">Perpajakan</span>
-          <span class="skill-tag">Laporan Keuangan</span>
-          <span class="skill-tag">Rekonsiliasi Data</span>
-          <span class="skill-tag">Administrasi Keuangan</span>
-          <span class="skill-tag">Anggaran</span>
-          <span class="skill-tag">Pencatatan Transaksi</span>
-          <span class="skill-tag">Data Entry</span>
-        </div>
-      </div>
-      <div class="skill-group reveal reveal-delay-3">
-        <h3><span class="icon">💻</span> Digital &amp; Technology</h3>
-        <div class="skill-tags">
-          <span class="skill-tag">Microsoft Excel</span>
-          <span class="skill-tag">Microsoft Word</span>
-          <span class="skill-tag">Microsoft PowerPoint</span>
-          <span class="skill-tag">Google Workspace</span>
-        </div>
-      </div>
-      <div class="skill-group reveal reveal-delay-4">
-        <h3><span class="icon">🤝</span> Professional &amp; Soft Skills</h3>
-        <div class="skill-tags">
-          <span class="skill-tag">Manajemen Waktu</span>
-          <span class="skill-tag">Manajemen Kegiatan</span>
-          <span class="skill-tag">Kerja Sama Tim</span>
-          <span class="skill-tag">Teliti</span>
-          <span class="skill-tag">Layanan Pelanggan</span>
-          <span class="skill-tag">Koordinasi Antarbagian</span>
-        </div>
       </div>
     </div>
   </div>
@@ -597,49 +574,6 @@ footer .footer-line{width:40px;height:2px;background:var(--gold);margin:0 auto 1
   </div>
 </section>
 
-<!-- Academic Project -->
-<section id="academic">
-  <div class="section-inner">
-    <div class="section-header reveal">
-      <div class="section-label">Karya Akademik</div>
-      <h2 class="section-title">Riset &amp; Pembelajaran</h2>
-      <p class="section-subtitle">Topik penelitian dan fokus pembelajaran selama menempuh studi Akuntansi.</p>
-    </div>
-    <div class="cert-grid">
-      <div class="cert-card reveal reveal-delay-1">
-        <span class="cert-badge">Penelitian Skripsi</span>
-        <h3>Faktor yang Memengaruhi Kinerja Keuangan UKM di Kabupaten Sleman</h3>
-        <div class="cert-institution">Universitas Jenderal Achmad Yani Yogyakarta</div>
-        <div class="cert-subjects">
-          <h4>Variabel Penelitian</h4>
-          <div class="cert-subject-tags">
-            <span class="cert-subject-tag">Sistem Informasi Akuntansi</span>
-            <span class="cert-subject-tag">Pengetahuan Akuntansi</span>
-            <span class="cert-subject-tag">Teknologi Informasi</span>
-            <span class="cert-subject-tag">Kompetensi SDM</span>
-            <span class="cert-subject-tag">Kinerja Keuangan UKM</span>
-          </div>
-        </div>
-      </div>
-      <div class="cert-card reveal reveal-delay-2">
-        <span class="cert-badge">Fondasi Akademik</span>
-        <h3>Pembelajaran Akuntansi</h3>
-        <div class="cert-institution">Program Studi Akuntansi · 2022–2026</div>
-        <div class="cert-subjects">
-          <h4>Bidang Pembelajaran</h4>
-          <div class="cert-subject-tags">
-            <span class="cert-subject-tag">Akuntansi Keuangan</span>
-            <span class="cert-subject-tag">Akuntansi Biaya</span>
-            <span class="cert-subject-tag">Perpajakan</span>
-            <span class="cert-subject-tag">Laporan Keuangan</span>
-            <span class="cert-subject-tag">Analisis Data Keuangan</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- Organization -->
 <section id="organization" style="background:var(--gray-50)">
   <div class="section-inner">
@@ -676,6 +610,129 @@ footer .footer-line{width:40px;height:2px;background:var(--gold);margin:0 auto 1
           <a class="btn btn-primary certificate-download" href="Staff%20Departemen%20Keuangan.jpeg" download="Sertifikat_Staff_Departemen_Keuangan.jpeg" aria-label="Unduh sertifikat Staff Departemen Keuangan Kelompok Studi Bisnis dan Inovasi">Unduh Bukti Sertifikat</a>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- Training & Certifications -->
+<section id="training" style="background:var(--gray-50)">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="section-label">Pengembangan Profesional</div>
+      <h2 class="section-title">Pelatihan &amp; Sertifikasi</h2>
+      <p class="section-subtitle">Pelatihan bersertifikat yang memperkuat kompetensi akuntansi, perpajakan, audit, dan Microsoft Excel.</p>
+    </div>
+    <div class="cert-grid">
+      <article class="cert-card reveal reveal-delay-1">
+        <span class="cert-badge">November 2026 · Sertifikasi Pelatihan</span>
+        <h3>Excel: Finance, Accounting &amp; Tax</h3>
+        <div class="cert-institution">KarirNex</div>
+        <div class="cert-subjects">
+          <h4>Materi Pelatihan</h4>
+          <div class="cert-subject-tags">
+            <span class="cert-subject-tag">Excel for Accounting</span>
+            <span class="cert-subject-tag">Otomatisasi Jurnal</span>
+            <span class="cert-subject-tag">Buku Besar</span>
+            <span class="cert-subject-tag">Laporan Keuangan</span>
+            <span class="cert-subject-tag">PPh Badan</span>
+            <span class="cert-subject-tag">Rekonsiliasi Audit</span>
+          </div>
+        </div>
+        <div class="cert-details">
+          <div class="cert-detail"><strong>Accounting</strong> Otomatisasi jurnal dan buku besar, penyusunan serta analisis laporan keuangan.</div>
+          <div class="cert-detail"><strong>Tax &amp; Audit</strong> Perhitungan dan pelaporan PPh Badan, rekonsiliasi, dan analisis audit.</div>
+        </div>
+        <a class="btn btn-primary certificate-download" href="Sertifikat%20Finance%2C%20Accounting%2C%20Tax%20-%20Rizki%20Nur%20Laela.pdf" download="Sertifikat_Finance_Accounting_Tax_Rizki_Nur_Laela.pdf" aria-label="Unduh sertifikat Excel Finance, Accounting and Tax">Unduh Bukti Sertifikat</a>
+      </article>
+
+      <article class="cert-card reveal reveal-delay-2">
+        <span class="cert-badge">November 2026 · Sertifikasi Pelatihan</span>
+        <h3>Microsoft Excel untuk Laporan Keuangan Akuntansi</h3>
+        <div class="cert-institution">Yureka Education Center</div>
+        <div class="cert-subjects">
+          <h4>Materi Pelatihan</h4>
+          <div class="cert-subject-tags">
+            <span class="cert-subject-tag">Excel for Accounting</span>
+            <span class="cert-subject-tag">Dokumen Akuntansi</span>
+            <span class="cert-subject-tag">Laporan Keuangan</span>
+            <span class="cert-subject-tag">Analisis Bukti Transaksi</span>
+          </div>
+        </div>
+        <div class="cert-details">
+          <div class="cert-detail"><strong>Accounting</strong> Pengolahan dokumen akuntansi, penyusunan laporan keuangan, serta analisis bukti transaksi.</div>
+        </div>
+        <a class="btn btn-primary certificate-download" href="Sertifikat%20Microsoft%20Excel%20untuk%20Laporan%20Keuangan%20Akuntansi%20-%20Rizki%20Nur%20Laela.pdf" download="Sertifikat_Microsoft_Excel_Laporan_Keuangan_Akuntansi_Rizki_Nur_Laela.pdf" aria-label="Unduh sertifikat Microsoft Excel untuk Laporan Keuangan Akuntansi">Unduh Bukti Sertifikat</a>
+      </article>
+
+      <article class="cert-card reveal reveal-delay-3">
+        <span class="cert-badge">Oktober 2026 — November 2026 · Sertifikat Pelatihan</span>
+        <h3>Tax &amp; Accounting</h3>
+        <div class="cert-institution">Dsarea</div>
+        <div class="cert-subjects">
+          <h4>Materi Pelatihan</h4>
+          <div class="cert-subject-tags">
+            <span class="cert-subject-tag">PPh 21, 22, 23 &amp; 4(2)</span>
+            <span class="cert-subject-tag">PPN &amp; SPT</span>
+            <span class="cert-subject-tag">Coretax</span>
+            <span class="cert-subject-tag">Siklus Akuntansi</span>
+            <span class="cert-subject-tag">Advanced Excel</span>
+          </div>
+        </div>
+        <div class="cert-details">
+          <div class="cert-detail"><strong>Tax &amp; Compliance</strong> PPh Pasal 21, 22, 23, dan 4(2), PPN, penyusunan serta pelaporan SPT Orang Pribadi dan Badan, Faktur Pajak, dan penggunaan Coretax.</div>
+          <div class="cert-detail"><strong>Accounting</strong> Siklus akuntansi perusahaan dagang, pengolahan bukti transaksi, dan penyusunan laporan keuangan menggunakan Microsoft Excel.</div>
+          <div class="cert-detail"><strong>Advanced Excel</strong> Pengolahan dan visualisasi data dengan VLOOKUP, HLOOKUP, INDEX MATCH, Pivot Table, fungsi logika, statistik, dan pengelolaan database.</div>
+        </div>
+        <a class="btn btn-primary certificate-download" href="Sertifikat%20Tax%20%26%20Accounting%20-%20Rizki%20Nur%20Laela.pdf" download="Sertifikat_Tax_and_Accounting_Rizki_Nur_Laela.pdf" aria-label="Unduh sertifikat Tax and Accounting">Unduh Bukti Sertifikat</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Webinars & Seminars -->
+<section id="seminars">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="section-label">Pengembangan Profesional</div>
+      <h2 class="section-title">Webinar &amp; Seminar</h2>
+      <p class="section-subtitle">Kegiatan webinar dan seminar yang diikuti untuk memperluas wawasan di bidang akuntansi, investasi, dan integritas.</p>
+    </div>
+    <div class="seminar-grid">
+      <article class="seminar-card reveal reveal-delay-1">
+        <span class="seminar-type">Webinar Nasional</span>
+        <h3>Cegah Fraud, Bangun Integritas, Wujudkan Transparansi</h3>
+        <p class="seminar-organizer">Association of Certified Fraud Examiners</p>
+        <p class="seminar-meta">Peserta Webinar</p>
+        <a class="btn btn-primary certificate-download" href="Webinar%20Cegah%20Fraud%2C%20Bangun%20Integritas%2C%20Wujudkan%20Transparansi.pdf" download="Sertifikat_Webinar_Cegah_Fraud_Bangun_Integritas_Wujudkan_Transparansi.pdf" aria-label="Unduh sertifikat webinar Cegah Fraud, Bangun Integritas, Wujudkan Transparansi">Unduh Bukti Sertifikat Webinar</a>
+      </article>
+      <article class="seminar-card reveal reveal-delay-2">
+        <span class="seminar-type">Webinar Sekolah Pasar Modal</span>
+        <h3>Menangkap Peluang IPO Strategi Cerdas Membaca Saham yang Baru Melantai di Bursa</h3>
+        <p class="seminar-organizer">Phintraco Sekuritas dan Kelompok Studi Pasar Modal UNJAYA</p>
+        <p class="seminar-meta">Peserta Webinar</p>
+        <a class="btn btn-primary certificate-download" href="Webinar%20Menangkap%20Peluang%20IPO%20Strategi%20Cerdas%20Membaca%20Saham%20yang%20Baru%20Melantai%20di%20Bursa.jpeg" download="Sertifikat_Webinar_Menangkap_Peluang_IPO.jpeg" aria-label="Unduh sertifikat Webinar Menangkap Peluang IPO">Unduh Bukti Sertifikat Webinar</a>
+      </article>
+      <article class="seminar-card reveal reveal-delay-3">
+        <span class="seminar-type">Webinar Pelatihan Investasi</span>
+        <h3>NAVIGASI PASAR MODAL: Strategi Investasi untuk Masa Depan Gen Z</h3>
+        <p class="seminar-organizer">Kelompok Studi Pasar Modal UNJAYA</p>
+        <p class="seminar-meta">Peserta Webinar</p>
+        <a class="btn btn-primary certificate-download" href="Webinar%20NAVIGASI%20PASAR%20MODAL%20Strategi%20Investasi%20untuk%20Masa%20Depan%20Gen%20Z.jpeg" download="Sertifikat_Webinar_Navigasi_Pasar_Modal.jpeg" aria-label="Unduh sertifikat webinar NAVIGASI PASAR MODAL">Unduh Bukti Sertifikat Webinar</a>
+      </article>
+      <article class="seminar-card reveal reveal-delay-1">
+        <span class="seminar-type">Webinar Nasional</span>
+        <h3>Fraud &amp; PSAK: Efek Kecurangan dan Pelaporan Keuangan Akuntansi pada Lingkungan</h3>
+        <p class="seminar-organizer">Program Studi Akuntansi FES UNJAYA</p>
+        <p class="seminar-meta">Peserta Webinar</p>
+        <a class="btn btn-primary certificate-download" href="Webinar%20Fraud%20%26%20PSAK%20Efek%20Kecurangan%20dan%20Pelaporan%20Keuangan%20Akuntansi%20pada%20Lingkungan.jpeg" download="Sertifikat_Webinar_Fraud_dan_PSAK.jpeg" aria-label="Unduh sertifikat webinar Fraud dan PSAK">Unduh Bukti Sertifikat Webinar</a>
+      </article>
+      <article class="seminar-card reveal reveal-delay-2">
+        <span class="seminar-type">Webinar Nasional</span>
+        <h3>Pemberdayaan Gen-Z Pencipta Bisnis Inovatif dengan Tools Teknologi</h3>
+        <p class="seminar-organizer">Program Studi Akuntansi FES UNJAYA</p>
+        <p class="seminar-meta">Peserta Webinar</p>
+        <a class="btn btn-primary certificate-download" href="Webinar%20Pemberdayaan%20Gen-Z%20Pencipta%20Bisnis%20Inovatif%20dengan%20Tools%20Teknologi.jpeg" download="Sertifikat_Webinar_Pemberdayaan_Gen-Z.jpeg" aria-label="Unduh sertifikat webinar Pemberdayaan Gen-Z Pencipta Bisnis Inovatif dengan Tools Teknologi">Unduh Bukti Sertifikat Webinar</a>
+      </article>
     </div>
   </div>
 </section>
@@ -728,50 +785,103 @@ footer .footer-line{width:40px;height:2px;background:var(--gold);margin:0 auto 1
   </div>
 </section>
 
-<!-- Webinars & Seminars -->
-<section id="seminars">
+<!-- Skills -->
+<section id="skills" style="background:var(--gray-50)">
   <div class="section-inner">
     <div class="section-header reveal">
-      <div class="section-label">Pengembangan Profesional</div>
-      <h2 class="section-title">Webinar &amp; Seminar</h2>
-      <p class="section-subtitle">Kegiatan webinar dan seminar yang diikuti untuk memperluas wawasan di bidang akuntansi, investasi, dan integritas.</p>
+      <div class="section-label">Keahlian</div>
+      <h2 class="section-title">Skills &amp; Kompetensi</h2>
+      <p class="section-subtitle">Keahlian yang dikembangkan melalui pendidikan, pengalaman kerja, dan pengalaman magang.</p>
     </div>
-    <div class="seminar-grid">
-      <article class="seminar-card reveal reveal-delay-1">
-        <span class="seminar-type">Webinar Nasional</span>
-        <h3>Cegah Fraud, Bangun Integritas, Wujudkan Transparansi</h3>
-        <p class="seminar-organizer">Association of Certified Fraud Examiners</p>
-        <p class="seminar-meta">Peserta Webinar</p>
-        <a class="btn btn-primary certificate-download" href="Webinar%20Cegah%20Fraud%2C%20Bangun%20Integritas%2C%20Wujudkan%20Transparansi.pdf" download="Sertifikat_Webinar_Cegah_Fraud_Bangun_Integritas_Wujudkan_Transparansi.pdf" aria-label="Unduh sertifikat webinar Cegah Fraud, Bangun Integritas, Wujudkan Transparansi">Unduh Bukti Sertifikat Webinar</a>
-      </article>
-      <article class="seminar-card reveal reveal-delay-2">
-        <span class="seminar-type">Webinar Sekolah Pasar Modal</span>
-        <h3>Menangkap Peluang IPO Strategi Cerdas Membaca Saham yang Baru Melantai di Bursa</h3>
-        <p class="seminar-organizer">Phintraco Sekuritas dan Kelompok Studi Pasar Modal UNJAYA</p>
-        <p class="seminar-meta">Peserta Webinar</p>
-        <a class="btn btn-primary certificate-download" href="Webinar%20Menangkap%20Peluang%20IPO%20Strategi%20Cerdas%20Membaca%20Saham%20yang%20Baru%20Melantai%20di%20Bursa.jpeg" download="Sertifikat_Webinar_Menangkap_Peluang_IPO.jpeg" aria-label="Unduh sertifikat Webinar Menangkap Peluang IPO">Unduh Bukti Sertifikat Webinar</a>
-      </article>
-      <article class="seminar-card reveal reveal-delay-3">
-        <span class="seminar-type">Webinar Pelatihan Investasi</span>
-        <h3>NAVIGASI PASAR MODAL: Strategi Investasi untuk Masa Depan Gen Z</h3>
-        <p class="seminar-organizer">Kelompok Studi Pasar Modal UNJAYA</p>
-        <p class="seminar-meta">Peserta Webinar</p>
-        <a class="btn btn-primary certificate-download" href="Webinar%20NAVIGASI%20PASAR%20MODAL%20Strategi%20Investasi%20untuk%20Masa%20Depan%20Gen%20Z.jpeg" download="Sertifikat_Webinar_Navigasi_Pasar_Modal.jpeg" aria-label="Unduh sertifikat webinar NAVIGASI PASAR MODAL">Unduh Bukti Sertifikat Webinar</a>
-      </article>
-      <article class="seminar-card reveal reveal-delay-1">
-        <span class="seminar-type">Webinar Nasional</span>
-        <h3>Fraud &amp; PSAK: Efek Kecurangan dan Pelaporan Keuangan Akuntansi pada Lingkungan</h3>
-        <p class="seminar-organizer">Program Studi Akuntansi FES UNJAYA</p>
-        <p class="seminar-meta">Peserta Webinar</p>
-        <a class="btn btn-primary certificate-download" href="Webinar%20Fraud%20%26%20PSAK%20Efek%20Kecurangan%20dan%20Pelaporan%20Keuangan%20Akuntansi%20pada%20Lingkungan.jpeg" download="Sertifikat_Webinar_Fraud_dan_PSAK.jpeg" aria-label="Unduh sertifikat webinar Fraud dan PSAK">Unduh Bukti Sertifikat Webinar</a>
-      </article>
-      <article class="seminar-card reveal reveal-delay-2">
-        <span class="seminar-type">Webinar Nasional</span>
-        <h3>Pemberdayaan Gen-Z Pencipta Bisnis Inovatif dengan Tools Teknologi</h3>
-        <p class="seminar-organizer">Program Studi Akuntansi FES UNJAYA</p>
-        <p class="seminar-meta">Peserta Webinar</p>
-        <a class="btn btn-primary certificate-download" href="Webinar%20Pemberdayaan%20Gen-Z%20Pencipta%20Bisnis%20Inovatif%20dengan%20Tools%20Teknologi.jpeg" download="Sertifikat_Webinar_Pemberdayaan_Gen-Z.jpeg" aria-label="Unduh sertifikat webinar Pemberdayaan Gen-Z Pencipta Bisnis Inovatif dengan Tools Teknologi">Unduh Bukti Sertifikat Webinar</a>
-      </article>
+    <div class="skills-grid">
+      <div class="skill-group reveal reveal-delay-1">
+        <h3><span class="icon">📊</span> Technical Accounting Skills</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">Akuntansi Keuangan</span>
+          <span class="skill-tag">Akuntansi Biaya</span>
+          <span class="skill-tag">Perpajakan</span>
+          <span class="skill-tag">Laporan Keuangan</span>
+          <span class="skill-tag">Rekonsiliasi Data</span>
+          <span class="skill-tag">Administrasi Keuangan</span>
+          <span class="skill-tag">Anggaran</span>
+          <span class="skill-tag">Pencatatan Transaksi</span>
+          <span class="skill-tag">Data Entry</span>
+          <span class="skill-tag">PPh 21, 22, 23 &amp; 4(2)</span>
+          <span class="skill-tag">PPN &amp; Faktur Pajak</span>
+          <span class="skill-tag">Pelaporan SPT Orang Pribadi &amp; Badan</span>
+          <span class="skill-tag">Coretax</span>
+          <span class="skill-tag">Audit &amp; Rekonsiliasi</span>
+        </div>
+      </div>
+      <div class="skill-group reveal reveal-delay-3">
+        <h3><span class="icon">💻</span> Digital &amp; Technology</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">Microsoft Excel</span>
+          <span class="skill-tag">Jurnal &amp; Buku Besar Otomatis</span>
+          <span class="skill-tag">VLOOKUP &amp; HLOOKUP</span>
+          <span class="skill-tag">INDEX &amp; MATCH</span>
+          <span class="skill-tag">Pivot Table</span>
+          <span class="skill-tag">Fungsi Logika &amp; Statistik</span>
+          <span class="skill-tag">Visualisasi &amp; Pengelolaan Data</span>
+          <span class="skill-tag">Microsoft Word</span>
+          <span class="skill-tag">Microsoft PowerPoint</span>
+          <span class="skill-tag">Google Workspace</span>
+        </div>
+      </div>
+      <div class="skill-group reveal reveal-delay-4">
+        <h3><span class="icon">🤝</span> Professional &amp; Soft Skills</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">Manajemen Waktu</span>
+          <span class="skill-tag">Manajemen Kegiatan</span>
+          <span class="skill-tag">Kerja Sama Tim</span>
+          <span class="skill-tag">Teliti</span>
+          <span class="skill-tag">Layanan Pelanggan</span>
+          <span class="skill-tag">Koordinasi Antarbagian</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Academic Project -->
+<section id="academic">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="section-label">Karya Akademik</div>
+      <h2 class="section-title">Riset &amp; Pembelajaran</h2>
+      <p class="section-subtitle">Topik penelitian dan fokus pembelajaran selama menempuh studi Akuntansi.</p>
+    </div>
+    <div class="cert-grid">
+      <div class="cert-card reveal reveal-delay-1">
+        <span class="cert-badge">Penelitian Skripsi</span>
+        <h3>Faktor yang Memengaruhi Kinerja Keuangan UKM di Kabupaten Sleman</h3>
+        <div class="cert-institution">Universitas Jenderal Achmad Yani Yogyakarta</div>
+        <div class="cert-subjects">
+          <h4>Variabel Penelitian</h4>
+          <div class="cert-subject-tags">
+            <span class="cert-subject-tag">Sistem Informasi Akuntansi</span>
+            <span class="cert-subject-tag">Pengetahuan Akuntansi</span>
+            <span class="cert-subject-tag">Teknologi Informasi</span>
+            <span class="cert-subject-tag">Kompetensi SDM</span>
+            <span class="cert-subject-tag">Kinerja Keuangan UKM</span>
+          </div>
+        </div>
+      </div>
+      <div class="cert-card reveal reveal-delay-2">
+        <span class="cert-badge">Fondasi Akademik</span>
+        <h3>Pembelajaran Akuntansi</h3>
+        <div class="cert-institution">Program Studi Akuntansi · 2022–2026</div>
+        <div class="cert-subjects">
+          <h4>Bidang Pembelajaran</h4>
+          <div class="cert-subject-tags">
+            <span class="cert-subject-tag">Akuntansi Keuangan</span>
+            <span class="cert-subject-tag">Akuntansi Biaya</span>
+            <span class="cert-subject-tag">Perpajakan</span>
+            <span class="cert-subject-tag">Laporan Keuangan</span>
+            <span class="cert-subject-tag">Analisis Data Keuangan</span>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
